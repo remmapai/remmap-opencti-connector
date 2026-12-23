@@ -1,0 +1,17 @@
+opencti:
+  url: 'http://opencti:8080'
+  token: 'ChangeMe'            # OpenCTI API token of a user allowed to create knowledge
+
+connector:
+  id: 'ChangeMe'               # Generate a random UUID v4, unique to this connector
+  type: 'EXTERNAL_IMPORT'
+  name: 'RemMap AI & MCP Threat Feed'
+  scope: 'identity,vulnerability'
+  log_level: 'info'
+  # duration_period: 'PT6H'    # Optional ISO 8601 interval; otherwise remmap.interval_hours is used
+
+remmap:
+  taxii_objects_url: 'https://remmap.com/taxii2/api1/collections/remmap-ai-threats/objects/'
+  stix_bundle_url: 'https://remmap.com/threats.stix.json?window=all'   # Fallback if the TAXII server is unavailable
+  page_limit: 200              # Objects per TAXII page (server maximum 1000)
+  interval_hours: 6            # Polling interval when connector.duration_period is not set

@@ -1,0 +1,20 @@
+services:
+  connector-remmap:
+    image: remmap/opencti-connector:0.1.0
+    build: .
+    environment:
+      # OpenCTI connection (required)
+      - OPENCTI_URL=http://opencti:8080
+      - OPENCTI_TOKEN=ChangeMe
+      # Connector definition (required)
+      - CONNECTOR_ID=ChangeMe
+      - CONNECTOR_TYPE=EXTERNAL_IMPORT
+      - CONNECTOR_NAME=RemMap AI & MCP Threat Feed
+      - CONNECTOR_SCOPE=identity,vulnerability
+      - CONNECTOR_LOG_LEVEL=info
+      # RemMap feed (optional; defaults shown)
+      # - REMMAP_TAXII_OBJECTS_URL=https://remmap.com/taxii2/api1/collections/remmap-ai-threats/objects/
+      # - REMMAP_STIX_BUNDLE_URL=https://remmap.com/threats.stix.json
+      # - REMMAP_PAGE_LIMIT=200
+      - REMMAP_INTERVAL_HOURS=6
+    restart: always
