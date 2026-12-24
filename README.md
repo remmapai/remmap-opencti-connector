@@ -1,5 +1,10 @@
 # RemMap OpenCTI Connector
 
+[![Publish image](https://github.com/remmapai/remmap-opencti-connector/actions/workflows/publish-ghcr.yml/badge.svg)](https://github.com/remmapai/remmap-opencti-connector/actions/workflows/publish-ghcr.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![RemMap](https://img.shields.io/badge/RemMap-remmap.com%2Fthreats-0b7285.svg)](https://remmap.com/threats)
+
+**More from RemMap:** [Tools](https://remmap.com/tools) · [Threat feed](https://remmap.com/threats) · [Crosswalk drift report](https://remmap.com/reports/crosswalk-drift) · [remmap.com](https://remmap.com)
 External-import connector that brings the public **RemMap AI & MCP Security Threat Feed** into [OpenCTI](https://github.com/OpenCTI-Platform/opencti) as STIX 2.1 objects.
 
 The feed lists public security advisories for the Model Context Protocol (MCP), MCP servers and SDKs, AI agents, prompt injection and tool poisoning, collected from public sources such as NVD, EUVD (ENISA), OSV.dev, CISA KEV and JVN iPedia.
