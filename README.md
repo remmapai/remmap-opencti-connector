@@ -101,6 +101,18 @@ Import <https://remmap.com/threats.misp.json> as MISP event JSON (one MISP event
 - **Elastic**: upload it with the File Data Visualizer or index it with Logstash (`csv` filter).
 - **IBM QRadar**: import it as a reference set / reference map keyed by `cve`.
 
+## Using with flagship remmap 0.14.0
+
+The threat feed imported by this connector is also available from the flagship [remmap](https://github.com/remmapai/remmap) CLI (v0.14.0, 864 built-in rules across 9 modules):
+
+```bash
+remmap threats list
+remmap threats stix
+remmap crosswalk export-stix
+```
+
+For SIEM ingestion of remmap scan findings, see `remmap siem <platform>` and the native SARIF, OCSF, ECS, CEF, and LEEF output formats.
+
 ## Development and tests
 
 ```bash
